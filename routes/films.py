@@ -36,7 +36,7 @@ def get_film(film_id):
     """
     GET /films/<film_id>
 
-    Returns a single film by its ID.
+    Returns a single film by its UUID.
     """
     film = Film.query.get(film_id)
     if film is None:

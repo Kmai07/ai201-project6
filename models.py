@@ -1,15 +1,21 @@
 """
 models.py — CineLog
 
-SQLAlchemy models. (Pre-refactor state: film IDs are plain integers.)
+SQLAlchemy models. Film IDs use UUIDs throughout.
+(This is the post-refactor state on main — integer IDs were migrated to UUIDs.)
 """
 
+import uuid
 from datetime import datetime, timezone
 from app import db
 
 
+def generate_uuid():
+    return str(uuid.uuid4())
+
+
 class User(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
+    id = db.Column(db.String(36), primary_key=True, default=generate_uuid)
     username = db.Column(db.String(64), unique=True, nullable=False)
     email = db.Column(db.String(120), unique=True, nullable=False)
     created_at = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
@@ -21,7 +27,9 @@ class User(db.Model):
 
 
 class Film(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
+    # Film IDs are UUIDs — refactored from integer in commit:
+    # "refactor: migrate film IDs from integer to UUID"
+    id = db.Column(db.String(36), primary_key=True, default=generate_uuid)
     title = db.Column(db.String(200), nullable=False)
     year = db.Column(db.Integer, nullable=True)
     director = db.Column(db.String(200), nullable=True)
@@ -45,9 +53,9 @@ class Film(db.Model):
 
 class CollectionEntry(db.Model):
     """Represents a film a user has already watched and logged."""
-    id = db.Column(db.Integer, primary_key=True)
-    user_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False)
-    film_id = db.Column(db.Integer, db.ForeignKey("film.id"), nullable=False)
+    id = db.Column(db.String(36), primary_key=True, default=generate_uuid)
+    user_id = db.Column(db.String(36), db.ForeignKey("user.id"), nullable=False)
+    film_id = db.Column(db.String(36), db.ForeignKey("film.id"), nullable=False)
     date_added = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
     rating = db.Column(db.Integer, nullable=True)  # 1–5, optional
 

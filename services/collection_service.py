@@ -29,8 +29,8 @@ def add_to_collection(user_id, film_id, rating=None):
     Add a film to a user's collection (i.e., mark it as watched).
 
     Args:
-        user_id (int): ID of the user.
-        film_id (int): ID of the film.
+        user_id (str): UUID of the user.
+        film_id (str): UUID of the film.
         rating (int, optional): Rating from 1–5. May be added later.
 
     Returns:
@@ -63,8 +63,8 @@ def remove_from_collection(user_id, film_id):
     Remove a film from a user's collection.
 
     Args:
-        user_id (int): ID of the user.
-        film_id (int): ID of the film.
+        user_id (str): UUID of the user.
+        film_id (str): UUID of the film.
 
     Returns:
         bool: True if the entry was removed.
@@ -90,7 +90,7 @@ def get_collection(user_id):
     Return all films in a user's collection, sorted by date added (newest first).
 
     Args:
-        user_id (int): ID of the user.
+        user_id (str): UUID of the user.
 
     Returns:
         list[dict]: List of film dicts (not CollectionEntry objects) with
