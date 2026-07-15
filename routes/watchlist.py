@@ -6,7 +6,7 @@ Endpoints for a user's watchlist (films they want to watch).
 
 from flask import Blueprint, jsonify, request
 from services.watchlist_service import (
-    save_to_watchlist,
+    add_to_watchlist,
     get_watchlist,
 )
 from services.collection_service import FilmNotFoundError
@@ -37,7 +37,7 @@ def add_film(user_id):
         return jsonify({"error": "film_id is required"}), 400
 
     try:
-        entry = save_to_watchlist(
+        entry = add_to_watchlist(
             user_id=user_id,
             film_id=data["film_id"],
         )
