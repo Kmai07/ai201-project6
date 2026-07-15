@@ -75,9 +75,11 @@ class CollectionEntry(db.Model):
 
 class WatchlistEntry(db.Model):
     """Represents a film a user wants to watch (has not watched yet)."""
-    id = db.Column(db.Integer, primary_key=True)
-    user_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False)
-    film_id = db.Column(db.Integer, db.ForeignKey("film.id"), nullable=False)
+    # film_id/user_id are UUIDs, matching the migration in Film/User
+    # ("refactor: migrate film IDs from integer to UUID").
+    id = db.Column(db.String(36), primary_key=True, default=generate_uuid)
+    user_id = db.Column(db.String(36), db.ForeignKey("user.id"), nullable=False)
+    film_id = db.Column(db.String(36), db.ForeignKey("film.id"), nullable=False)
     date_added = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
     public = db.Column(db.Boolean, default=True)
 

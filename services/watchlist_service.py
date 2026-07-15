@@ -25,8 +25,8 @@ def add_to_watchlist(user_id, film_id, public=True):
     Add a film to a user's watchlist.
 
     Args:
-        user_id (int): ID of the user.
-        film_id (int): ID of the film.
+        user_id (str): UUID of the user.
+        film_id (str): UUID of the film.
         public (bool): Whether the watchlist entry is visible to other users.
             Defaults to True (see pr-response.md, Comment 4, for the reasoning).
 
@@ -64,7 +64,7 @@ def get_watchlist(user_id):
     see pr-response.md, Comment 5, for the reasoning.
 
     Args:
-        user_id (int): ID of the user.
+        user_id (str): UUID of the user.
 
     Returns:
         list[dict]: List of film dicts with date_added and public attached.
@@ -93,8 +93,8 @@ def remove_from_watchlist(user_id, film_id):
     Mirrors remove_from_collection() in services/collection_service.py.
 
     Args:
-        user_id (int): ID of the user.
-        film_id (int): ID of the film.
+        user_id (str): UUID of the user.
+        film_id (str): UUID of the film.
 
     Returns:
         bool: True if the entry was removed.
