@@ -31,7 +31,7 @@ def add_film(user_id):
     """
     POST /watchlist/<user_id>/add
 
-    Body: { "film_id": <id> }
+    Body: { "film_id": <id>, "public": true }  ("public" optional, defaults to True)
     """
     data = request.get_json()
     if not data or "film_id" not in data:
@@ -41,6 +41,7 @@ def add_film(user_id):
         entry = add_to_watchlist(
             user_id=user_id,
             film_id=data["film_id"],
+            public=data.get("public", True),
         )
         return jsonify(entry.to_dict()), 201
     except FilmNotFoundError as e:
