@@ -2,11 +2,17 @@
 services/watchlist_service.py — CineLog
 
 Business logic for a user's watchlist (films they want to watch).
+Follows the same patterns as services/collection_service.py.
 """
 
 from app import db
 from models import Film, WatchlistEntry
 from services.collection_service import FilmNotFoundError
+
+
+class AlreadyInWatchlistError(Exception):
+    """Raised when a film is already on the user's watchlist."""
+    pass
 
 
 def add_to_watchlist(user_id, film_id, public=True):
@@ -17,16 +23,26 @@ def add_to_watchlist(user_id, film_id, public=True):
         user_id (int): ID of the user.
         film_id (int): ID of the film.
         public (bool): Whether the watchlist entry is visible to other users.
+            Defaults to True (see pr-response.md, Comment 4, for the reasoning).
 
     Returns:
         WatchlistEntry: The newly created entry.
 
     Raises:
         FilmNotFoundError: If film_id does not exist.
+        AlreadyInWatchlistError: If the film is already on the user's watchlist.
     """
     film = Film.query.get(film_id)
     if film is None:
         raise FilmNotFoundError(f"No film found with id '{film_id}'")
+
+    existing = WatchlistEntry.query.filter_by(
+        user_id=user_id, film_id=film_id
+    ).first()
+    if existing:
+        raise AlreadyInWatchlistError(
+            f"Film '{film_id}' is already on this user's watchlist"
+        )
 
     entry = WatchlistEntry(user_id=user_id, film_id=film_id, public=public)
     db.session.add(entry)
@@ -60,5 +76,3 @@ def get_watchlist(user_id):
         result.append(film_dict)
 
     return result
-
-# TODO: dedupe? ask reviewer
