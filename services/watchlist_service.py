@@ -15,6 +15,11 @@ class AlreadyInWatchlistError(Exception):
     pass
 
 
+class NotInWatchlistError(Exception):
+    """Raised when trying to remove a film that isn't on the watchlist."""
+    pass
+
+
 def add_to_watchlist(user_id, film_id, public=True):
     """
     Add a film to a user's watchlist.
@@ -79,3 +84,32 @@ def get_watchlist(user_id):
         result.append(film_dict)
 
     return result
+
+
+def remove_from_watchlist(user_id, film_id):
+    """
+    Remove a film from a user's watchlist.
+
+    Mirrors remove_from_collection() in services/collection_service.py.
+
+    Args:
+        user_id (int): ID of the user.
+        film_id (int): ID of the film.
+
+    Returns:
+        bool: True if the entry was removed.
+
+    Raises:
+        NotInWatchlistError: If the film is not on the user's watchlist.
+    """
+    entry = WatchlistEntry.query.filter_by(
+        user_id=user_id, film_id=film_id
+    ).first()
+    if entry is None:
+        raise NotInWatchlistError(
+            f"Film '{film_id}' is not on this user's watchlist"
+        )
+
+    db.session.delete(entry)
+    db.session.commit()
+    return True
