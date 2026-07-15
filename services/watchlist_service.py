@@ -52,7 +52,11 @@ def add_to_watchlist(user_id, film_id, public=True):
 
 def get_watchlist(user_id):
     """
-    Return all films in a user's watchlist, sorted alphabetically by title.
+    Return all films in a user's watchlist, sorted by date added (newest first).
+
+    This mirrors get_collection()'s sort convention (see
+    services/collection_service.py) rather than sorting alphabetically —
+    see pr-response.md, Comment 5, for the reasoning.
 
     Args:
         user_id (int): ID of the user.
@@ -63,8 +67,7 @@ def get_watchlist(user_id):
     entries = (
         WatchlistEntry.query
         .filter_by(user_id=user_id)
-        .join(Film)
-        .order_by(Film.title.asc())
+        .order_by(WatchlistEntry.date_added.desc())
         .all()
     )
 

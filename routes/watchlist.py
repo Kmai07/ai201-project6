@@ -20,7 +20,7 @@ def view_watchlist(user_id):
     """
     GET /watchlist/<user_id>
 
-    Returns all films in a user's watchlist, sorted alphabetically.
+    Returns all films in a user's watchlist, sorted newest-first.
     """
     films = get_watchlist(user_id)
     return jsonify(films)
