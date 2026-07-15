@@ -134,3 +134,16 @@ def test_remove_from_watchlist_not_in_list_raises(app, sample_user, sample_film)
         with pytest.raises(NotInWatchlistError):
             remove_from_watchlist(user_id=sample_user, film_id=sample_film)
 
+
+# ── Empty watchlist edge case ────────────────────────────────────────────────
+
+def test_get_watchlist_empty_for_new_user_returns_empty_list(app, sample_user):
+    """
+    get_watchlist() should return an empty list (not raise or return None)
+    for a user who hasn't added anything yet. Chosen as an edge case because
+    "no rows found" is an easy state to mishandle (e.g. returning None or
+    raising) when a query legitimately has zero matches.
+    """
+    with app.app_context():
+        result = get_watchlist(sample_user)
+        assert result == []
